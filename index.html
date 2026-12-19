@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>List928 · 个人学术主页</title>
-  <meta name="description" content="List928 的个人学术主页，分享 Python 车辆仿真项目、实验思路和源代码。">
+  <meta name="description" content="List928 的个人学术主页，介绍教育经历、研究方向和发表论文。研究兴趣包括具身智能与计算机视觉。">
   <link rel="icon" href="avatar.jpg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.16c-3.24.7-3.92-1.38-3.92-1.38-.53-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.76.41-1.27.74-1.56-2.59-.29-5.31-1.29-5.31-5.74 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.09 0 0 .97-.31 3.19 1.19A11.2 11.2 0 0 1 12 6.24c.99 0 1.98.13 2.91.39 2.21-1.5 3.18-1.19 3.18-1.19.64 1.61.24 2.8.12 3.09.75.82 1.2 1.86 1.2 3.13 0 4.46-2.73 5.44-5.32 5.73.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
     <symbol id="flower" viewBox="-21 -21 42 42">
       <g stroke="#182e2c" stroke-width="1.8">
@@ -27,15 +27,16 @@
   <header>
     <div class="wrap bar">
       <a class="brand" href="#top"><svg aria-hidden="true"><use href="#flower"/></svg>List928</a>
-      <nav aria-label="Menu">
+      <nav aria-label="主导航">
         <a href="#about" data-en="About">关于我</a>
-        <a href="#projects" data-en="Projects">项目</a>
-        <a class="profile" href="https://github.com/List928">GitHub <svg class="icon"><use href="#external"/></svg></a>
-        <button id="language" type="button" aria-label="Switch to English">
-          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 12h18"/></svg>
-          <span data-en="中文">EN</span>
-        </button>
+        <a href="#education" data-en="Education">教育经历</a>
+        <a href="#research" data-en="Research">研究方向</a>
+        <a href="#publications" data-en="Publications">发表论文</a>
       </nav>
+      <button id="language" type="button" aria-label="Switch to English">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 12h18"/></svg>
+        <span data-en="中文">EN</span>
+      </button>
     </div>
   </header>
   <main class="wrap">
@@ -43,10 +44,14 @@
       <div class="copy">
         <p class="kicker">Academic Homepage</p>
         <h1 id="name">List928<span>.</span></h1>
-        <p class="bio" data-en="Welcome to my academic homepage. Here I share my experiments and code, including a Python model of how a car responds to its surroundings.">你好，欢迎来到我的个人学术主页。我在这里分享实验和代码，探索如何用 Python 模拟车辆在不同路况下的反应。</p>
+        <!-- 修改简介时，data-en 中填写英文，标签之间填写中文。 -->
+        <p class="bio">
+          <span data-en="I study Vehicle Engineering at Shandong Jianzhu University.">我在山东建筑大学学习车辆工程。</span>
+          <span data-en="My research interests are embodied intelligence and computer vision.">我的研究兴趣是具身智能和计算机视觉。</span>
+        </p>
         <div class="actions">
           <a class="primary" href="https://github.com/List928"><svg class="icon"><use href="#github"/></svg>GitHub</a>
-          <a class="more" href="#projects"><span data-en="View projects">查看项目</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+          <a class="email" href="mailto:List928@163.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>List928@163.com</a>
         </div>
       </div>
       <div class="portrait">
@@ -60,20 +65,66 @@
         </svg>
       </div>
     </section>
-    <section id="projects" aria-labelledby="projects-title">
-      <div class="heading">
-        <h2 id="projects-title" data-en="Selected projects">项目展示</h2>
-        <a href="https://github.com/List928?tab=repositories"><span data-en="All repositories">全部仓库</span><svg class="icon"><use href="#external"/></svg></a>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <h2 id="education-title" data-en="Education">教育经历</h2>
+      <!-- 每段教育经历对应一个 li。入学后可以移除 planned 类和“预计”标签。 -->
+      <ol class="timeline">
+        <li>
+          <div class="dates"><time>2023</time> – <time>2027</time></div>
+          <div>
+            <h3 data-en="Shandong Jianzhu University">山东建筑大学</h3>
+            <p data-en="Undergraduate · Vehicle Engineering">本科 · 车辆工程</p>
+          </div>
+        </li>
+        <li class="planned">
+          <div class="dates"><time>2027</time> – <time>2029</time><small data-en="Expected">预计</small></div>
+          <div>
+            <h3 data-en="The Hong Kong University of Science and Technology (Guangzhou)">香港科技大学（广州）</h3>
+            <p data-en="MPhil · Robotics and Autonomous Systems (ROAS)">MPhil · 机器人与自主系统（ROAS）</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-title">
+      <h2 id="research-title" data-en="Research interests">研究方向</h2>
+      <ul class="interests">
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M7 42h24l-2-6H9Z" fill="#afdfce"/>
+            <path d="m15 36-6-17 8-3 7 20Z" fill="#ffd569"/>
+            <path d="m13 13 19-6 2 7-19 6Z" fill="#ffdf88"/>
+            <circle cx="13" cy="17" r="6" fill="#fdfcf8"/>
+            <circle cx="13" cy="17" r="1.6" fill="currentColor"/>
+            <path d="m33 10 4 9m-6 9-2-5 8-5 7 4-1 5"/>
+            <circle cx="33" cy="10" r="4" fill="#ff9081"/>
+            <rect x="33.5" y="31" width="8" height="8" rx="1" fill="#9eddf5" transform="rotate(12 37.5 35)"/>
+          </svg>
+          <span data-en="Embodied Intelligence">具身智能</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M6 16V7h9m18 0h9v9m0 16v9h-9m-18 0H6v-9"/>
+            <path d="M5 24Q24 3 43 24 24 45 5 24Z" fill="#fdfcf8"/>
+            <circle cx="24" cy="24" r="9" fill="#96dcf5"/>
+            <circle cx="24" cy="24" r="4" fill="currentColor"/>
+            <circle cx="26" cy="21.5" r="1.7" fill="#fff" stroke="none"/>
+          </svg>
+          <span data-en="Computer Vision">计算机视觉</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title" data-en="Publications">发表论文</h2>
+      <div class="papers">
+        <!-- 添加论文时复制整个 article。作者、年份和链接可在确认后补充。 -->
+        <article class="paper" lang="en">
+          <h3>TLEP-DETR: A real-time lightweight hole detection model applied to the tunnel segment grouting quality assessment robot</h3>
+          <p class="venue"><cite>BIROB</cite></p>
+        </article>
       </div>
-      <article>
-        <img class="diagram" src="route.svg" width="360" height="200" alt="">
-        <div class="details">
-          <div class="meta"><i></i> Python <span> / </span> <time datetime="2025-03">2025.03</time></div>
-          <h3>auto <span aria-hidden="true">·</span> <span data-en="Autonomous driving simulation">自动驾驶模拟</span></h3>
-          <p data-en="In one simulation, a car changes speed in response to traffic lights. In the other, it follows a series of waypoints and brakes when it detects an obstacle.">第一个实验模拟车辆根据红绿灯加减速。第二个实验让车辆依次驶向预设的路径点，遇到障碍物时紧急制动。</p>
-          <a class="source" href="https://github.com/List928/auto"><span data-en="View source">查看源码</span><svg class="icon"><use href="#external"/></svg></a>
-        </div>
-      </article>
     </section>
   </main>
   <footer class="wrap"><span>© 2026 List928</span><a href="#top"><span data-en="Back to top">回到顶部</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></footer>
@@ -84,6 +135,7 @@
     function setLanguage(english) {
       document.documentElement.lang = english ? 'en' : 'zh-CN';
       document.title = english ? 'List928 · Academic Homepage' : 'List928 · 个人学术主页';
+      document.querySelector('nav').setAttribute('aria-label', english ? 'Main navigation' : '主导航');
       toggle.setAttribute('aria-label', english ? '切换为中文' : 'Switch to English');
       labels.forEach(el => el.textContent = english ? el.dataset.en : el.dataset.zh);
     }

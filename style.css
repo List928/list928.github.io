@@ -18,16 +18,14 @@ svg,img {display:block}
 .icon {width:1.12em; height:1.12em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
 .wrap {width:min(960px,86%); margin:auto}
 header {border-bottom:1px solid var(--rule)}
-.bar,nav,.heading,footer,.actions,.meta {display:flex; align-items:center}
-.bar,.heading,footer {justify-content:space-between}
-.bar {height:78px}
+.bar,nav,footer,.actions {display:flex; align-items:center}
+footer {justify-content:space-between}
+.bar {min-height:78px;gap:32px}
 .brand {font:700 25px/1 var(--serif); letter-spacing:-1px; gap:10px}
 .brand svg {width:33px; height:33px; transform:rotate(-12deg)}
-nav {gap:34px; font-size:15px; font-weight:500}
-nav a:hover,.more:hover,.source:hover,.heading a:hover,footer a:hover {text-decoration:underline; text-underline-offset:5px}
-nav .profile {gap:3px}
-nav .profile .icon {width:14px}
-#language {font-weight:600; font-size:14px; padding-left:26px; border-left:1px solid var(--rule)}
+nav {gap:32px; margin-left:auto; font-size:15px; font-weight:500}
+nav a:hover,.email:hover,footer a:hover {text-decoration:underline; text-underline-offset:5px}
+#language {font-weight:600; font-size:14px; padding-left:26px; border-left:1px solid var(--rule); min-width:79px}
 #language .icon {width:18px;height:18px}
 .intro {display:grid; grid-template-columns:56% 41%; justify-content:space-between; align-items:center; padding:60px 0 62px}
 p,h1,h2,h3 {margin:0}
@@ -35,45 +33,64 @@ p,h1,h2,h3 {margin:0}
 .kicker::before {content:""; width:35px; height:2px; background:currentColor}
 h1 {font:700 clamp(78px,8.1vw,108px)/1.08 var(--serif); letter-spacing:-.045em; margin:9px 0 15px -4px}
 h1 span {color:#18816c}
-.bio {color:var(--muted); max-width:510px; font-size:17px; line-height:1.95; text-wrap:pretty}
-.actions {margin-top:27px; gap:28px; font-size:15px; font-weight:500}
+.bio {color:var(--muted); max-width:510px; font-size:17px; line-height:1.9; text-wrap:balance}
+.bio:lang(zh) span {display:block}
+.actions {margin-top:27px; gap:26px; font-size:15px; font-weight:500; flex-wrap:wrap}
 .primary {color:white; background:var(--ink); border-radius:8px; padding:10px 21px; gap:10px; font-weight:600}
 .primary .icon {width:20px;height:20px}
 .primary:hover {color:white; background:var(--accent)}
-.more,.heading a,.source {color:var(--accent)}
+.email {color:var(--accent);gap:9px;min-height:42px}
+.email .icon {width:20px;height:20px}
 .portrait {width:100%; max-width:358px; justify-self:center; position:relative; aspect-ratio:6/5}
 .portrait img {width:78%; height:auto; position:absolute; left:11%; top:-2%; mix-blend-mode:multiply; transform:rotate(5deg)}
 .portrait svg {position:absolute; inset:0; width:100%}
-#projects {border-top:1px solid var(--rule); padding:34px 0 56px}
-.heading {margin-bottom:24px}
-h2 {font-size:25px; letter-spacing:.02em; line-height:1.5}
-html:lang(en) h2 {font:700 30px/1.25 var(--serif); letter-spacing:-.03em}
-.heading a,.source {font-size:14px; font-weight:500; gap:5px}
-article {display:grid; grid-template-columns:34% 1fr; gap:36px; align-items:center}
-.diagram {width:100%; height:auto; border-radius:14px; border:1px solid #c6ded5}
-.meta {gap:8px; font:500 13px/1.5 'Segoe UI',Arial,sans-serif; color:var(--muted)}
-.meta i {border-radius:50%; width:9px; height:9px; background:#3676a5}
-.meta span {margin:0 4px; color:#8b9997}
-h3 {font-size:21px; line-height:1.5; margin:7px 0}
-.details p {color:var(--muted); font-size:15px; line-height:1.85; max-width:555px; text-wrap:pretty}
-.source {margin-top:13px}
+.section {border-top:1px solid var(--rule); display:grid; grid-template-columns:24% minmax(0,1fr); padding:41px 0 46px}
+h2 {font-size:24px; letter-spacing:.02em; line-height:1.4}
+html:lang(en) h2 {font:700 27px/1.27 var(--serif); letter-spacing:-.03em; padding-right:16px}
+.timeline,.interests {margin:0; padding:0; list-style:none}
+.timeline li {position:relative; display:grid; grid-template-columns:155px 1fr; padding:2px 0 0 30px}
+.timeline li:not(:last-child) {padding-bottom:28px}
+.timeline li::before {content:""; position:absolute; left:0; top:11px; width:9px; height:9px; background:var(--accent); border:2px solid var(--accent); border-radius:50%; z-index:1}
+.timeline li.planned::before {background:var(--paper)}
+.timeline li:not(:last-child)::after {content:""; position:absolute; left:6px; top:18px; height:100%; width:1px; background:#a6c7bb}
+.dates {color:var(--accent); font:600 16px/29px "Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums; white-space:nowrap}
+.dates small {display:block; font-size:13px; font-weight:400; line-height:1.8; color:var(--muted)}
+.timeline h3 {font-size:19px; line-height:1.5; text-wrap:pretty}
+.timeline p {font-size:15px; margin-top:4px; color:var(--muted)}
+.interests {display:flex; flex-wrap:wrap; gap:24px 11%; align-items:center}
+.interests li {display:flex; gap:14px; align-items:center; font-size:18px; font-weight:600}
+.interests svg {width:42px; height:42px; fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round}
+.paper + .paper {border-top:1px solid var(--rule); padding-top:24px; margin-top:24px}
+.paper h3 {font:700 21px/1.5 var(--serif); letter-spacing:-.01em; text-wrap:pretty; overflow-wrap:anywhere}
+.venue {display:flex; align-items:center; gap:10px; color:var(--accent); margin-top:13px}
+.venue::before {content:""; background:var(--accent); width:24px; height:2px}
+.venue cite {font:600 14px/1.6 "Segoe UI",Arial,sans-serif; letter-spacing:.07em}
 footer {border-top:1px solid var(--rule); font-size:13px; color:#546866; padding:23px 0 32px}
 @media (max-width:850px) {
   .wrap {width:89%}
-  article {gap:24px; grid-template-columns:37% 1fr}
   .intro {padding:40px 0}
   .bio {font-size:16px}
-  nav {gap:21px}
-  .diagram {height:100%;object-fit:cover}
+  nav {gap:18px;font-size:14px}
+  .bar {gap:18px}
+  #language {padding-left:16px; min-width:67px}
+  .section {grid-template-columns:25% minmax(0,1fr)}
+  html:lang(en) h2 {font-size:22px}
+  .timeline li {grid-template-columns:122px 1fr;padding-left:24px}
+  .timeline h3 {font-size:17px}
+  .interests {gap:22px}
+  .interests li {font-size:16px; gap:10px}
+  .interests svg {width:35px; height:35px}
+  .paper h3 {font-size:19px}
+  .actions {gap:16px; font-size:14px}
 }
 @media (max-width:680px) {
   .wrap {width:88%; max-width:480px}
-  .bar {height:64px}
+  .bar {display:grid; grid-template-columns:1fr auto; padding-top:15px; gap:8px 0}
   .brand {font-size:21px; gap:6px}
   .brand svg {width:28px; height:28px}
-  nav {gap:18px; font-size:14px}
-  nav .profile {display:none}
-  #language {padding-left:14px; gap:4px; font-size:13px}
+  nav {grid-row:2; grid-column:1/-1; justify-content:space-between; margin:0; gap:0; font-size:14px}
+  nav a {min-height:42px}
+  #language {padding:0; gap:5px; font-size:13px; min-width:0; border:0; min-height:34px}
   .intro {grid-template-columns:1fr; gap:19px; text-align:center; padding:24px 0 38px}
   .portrait {grid-row:1; width:min(57vw,225px)}
   .kicker,.actions {justify-content:center}
@@ -81,23 +98,32 @@ footer {border-top:1px solid var(--rule); font-size:13px; color:#546866; padding
   .kicker::before,.kicker::after {content:""; width:22px; height:1px; background:currentColor}
   h1 {font-size:clamp(62px,16vw,80px); margin:6px 0 12px}
   .bio {font-size:15px; line-height:1.85; text-wrap:balance}
-  .actions {margin-top:22px; gap:23px; font-size:14px}
+  .actions {margin-top:22px; gap:20px; font-size:14px}
   .primary {padding:9px 18px}
-  #projects {padding:27px 0 35px}
+  .section {display:block; padding:26px 0 32px}
   h2 {font-size:21px}
   html:lang(en) h2 {font-size:24px}
-  .heading {margin-bottom:18px}
-  .heading a {font-size:13px}
-  article {grid-template-columns:1fr; gap:19px}
-  .diagram {height:auto}
-  h3 {font-size:19px}
+  h2 {margin-bottom:20px}
+  .timeline li {display:block; padding:0 0 0 24px}
+  .timeline li:not(:last-child) {padding-bottom:21px}
+  .timeline li::before {top:6px}
+  .timeline li:not(:last-child)::after {top:12px}
+  .timeline p {margin-top:2px; font-size:14px}
+  .dates {font-size:14px; line-height:24px; margin-bottom:3px}
+  .dates small {display:inline; margin-left:10px}
+  .interests {gap:18px 10%}
+  .interests li {font-size:16px}
+  html:lang(en) .interests {display:grid; gap:16px}
+  .paper h3 {font-size:18px}
+  .venue {margin-top:10px}
   footer {padding:18px 0 26px}
 }
 @media (max-width:380px) {
-  nav {gap:12px; font-size:13px}
-  #language {padding-left:10px}
-  #language .icon {display:none}
-  html:lang(en) h2 {font-size:20px}
-  .heading a {font-size:12px}
+  nav {font-size:13px}
+  html:lang(en) nav {font-size:12px}
+  .actions {gap:14px; font-size:13px}
+  .primary {padding:9px 13px}
+  .email {gap:6px}
+  .interests li {font-size:15px;gap:7px}
 }
 @media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
