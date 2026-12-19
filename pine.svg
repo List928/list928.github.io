@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 278" fill="none">
+  <defs>
+    <linearGradient id="gold" x2=".9" y2=".45">
+      <stop stop-color="#ac6b2a"/><stop offset=".42" stop-color="#ffdd87"/><stop offset="1" stop-color="#cc8c35"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".31" cy=".22" r=".8">
+      <stop stop-color="#ff9078"/><stop offset=".4" stop-color="#e34f43"/><stop offset=".87" stop-color="#ba3035"/><stop offset="1" stop-color="#a8202c"/>
+    </radialGradient>
+    <g id="twig">
+      <path d="M0 0Q46-5 96 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path fill="currentColor" d="M0-1Q8-19 24-35Q18-18 5-1Q19-21 38-32Q28-16 12-1Q27-17 51-27Q39-14 22-1Q42-17 63-23Q53-12 34-1Q53-13 73-18Q60-7 46-1Q65-11 86-12Q74-5 59-1Q83-6 106 1L59 2Q78 6 86 14Q59 9 48 2Q70 14 73 21Q53 14 36 2Q50 14 59 24Q40 16 25 2Q39 17 44 27Q29 19 13 2Q27 22 29 30Q11 18 4 2Q16 23 15 32Q4 20 0 0"/>
+      <path d="M17-1 42-22M33 1l19 16M44-1l24-13M59 0l19 9M78 0l18-5" stroke="#d3e3be" opacity=".44" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="berries">
+      <circle r="8" fill="#b52c35"/><circle cx="14" cy="3" r="7" fill="#e34b42"/><circle cx="4" cy="13" r="7.5" fill="#d53632"/>
+      <path d="M-4-2q1-3 4-3M11 2q0-2 3-3M0 12q0-2 3-3" stroke="#ffb696" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <path id="arm" d="M0 0v-21m-6 5 6 6 6-6" stroke="#fff4d1" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+    <path id="spark" d="M0-10Q1 0 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#e0ae4d"/>
+  </defs>
+  <g stroke="#be8e44" stroke-width="1.5">
+    <path d="M62 22v147m91-162v91"/>
+    <path d="M62 161q-10-15-15-10t15 10q16-17 18-10t-18 10m0 0-10 12m10-12 12 10" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="55" y="164" width="14" height="12" rx="3" fill="url(#gold)"/>
+    <rect x="148" y="96" width="10" height="9" rx="2" fill="url(#gold)"/>
+  </g>
+  <circle cx="62" cy="203" r="32" fill="url(#glass)"/>
+  <g transform="translate(62 203)">
+    <use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+    <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+    <circle r="26" stroke="#ffe2b0" stroke-width="2" stroke-dasharray=".5 6.3" stroke-linecap="round"/>
+  </g>
+  <circle cx="153" cy="123" r="21" fill="url(#gold)"/>
+  <path d="M133 118q20 13 40 0m-39 12q19 12 38 0" stroke="#fff3ce" stroke-width="3.5"/>
+  <path d="M38 191q3-7 10-10m93-66q3-5 7-6" stroke="#fff" stroke-width="4" opacity=".7" stroke-linecap="round"/>
+  <use href="#spark" transform="translate(45 254) scale(.66)"/>
+  <use href="#spark" transform="translate(120 182) scale(.95)"/>
+  <use href="#spark" transform="translate(196 87) scale(.83)"/>
+  <g stroke="#335849" stroke-width="5" stroke-linecap="round">
+    <path d="M-21-3Q103 45 227 6M-11 0Q53 43 26 135M8 5Q55 65 111 87"/>
+  </g>
+  <g color="#2a6651">
+    <use href="#twig" transform="translate(6 59) rotate(83) scale(1.15)"/>
+    <use href="#twig" transform="translate(56 25) rotate(47) scale(.92)"/>
+    <use href="#twig" transform="translate(105 16) rotate(16) scale(.94)"/>
+    <use href="#twig" transform="translate(133 9) rotate(-7)"/>
+  </g>
+  <g color="#45836a">
+    <use href="#twig" transform="translate(-8 32) rotate(55) scale(1.08 1)"/>
+    <use href="#twig" transform="translate(15 5) rotate(36) scale(1.1)"/>
+    <use href="#twig" transform="translate(83 -5) rotate(27) scale(.99)"/>
+    <use href="#twig" transform="translate(133 4) rotate(4) scale(1 .86)"/>
+  </g>
+  <g color="#194e42">
+    <use href="#twig" transform="translate(-8 9) rotate(68) scale(1.25)"/>
+    <use href="#twig" transform="translate(35 3) rotate(13) scale(1.08)"/>
+    <use href="#twig" transform="translate(7 0) rotate(45) scale(.96)"/>
+  </g>
+  <g color="#7e9f71">
+    <use href="#twig" transform="translate(-10 1) rotate(46) scale(.65)"/>
+    <use href="#twig" transform="translate(77 -4) rotate(8) scale(.88)"/>
+    <use href="#twig" transform="translate(38 37) rotate(27) scale(.67)"/>
+  </g>
+  <use href="#berries" transform="translate(45 38)"/>
+  <use href="#berries" transform="translate(121 22) rotate(-23) scale(.8)"/>
+  <use href="#berries" transform="translate(15 96) rotate(23) scale(.67)"/>
+  <g fill="#ffdc82">
+    <circle cx="16" cy="51" r="4"/><circle cx="73" cy="29" r="3.5"/><circle cx="30" cy="77" r="3"/>
+    <circle cx="85" cy="67" r="3.5"/><circle cx="171" cy="17" r="3.5"/><circle cx="103" cy="10" r="3"/>
+  </g>
+</svg>

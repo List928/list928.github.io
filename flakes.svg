@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 685" fill="none">
+  <defs>
+    <path id="spoke" d="M0 0V-21m-5 5 5 5 5-5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <g id="snow" stroke="#89b9b3">
+      <use href="#spoke"/><use href="#spoke" transform="rotate(60)"/><use href="#spoke" transform="rotate(120)"/>
+      <use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(240)"/><use href="#spoke" transform="rotate(300)"/>
+    </g>
+    <path id="glint" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#d5a64c"/>
+  </defs>
+  <use href="#snow" transform="translate(58 30) scale(.62)"/>
+  <use href="#snow" transform="translate(170 230) rotate(12) scale(.78)"/>
+  <use href="#snow" transform="translate(43 368) rotate(-20) scale(1.22)"/>
+  <use href="#snow" transform="translate(142 562) rotate(-9) scale(.63)"/>
+  <use href="#glint" transform="translate(135 82) scale(.8)"/>
+  <use href="#glint" transform="translate(53 214) scale(.5)"/>
+  <use href="#glint" transform="translate(133 317) scale(.72)"/>
+  <use href="#glint" transform="translate(173 464) scale(.56)"/>
+  <use href="#glint" transform="translate(49 572) scale(1.1)"/>
+  <use href="#glint" transform="translate(102 633) scale(.55)"/>
+  <g fill="white">
+    <circle cx="54" cy="93" r="3"/><circle cx="118" cy="159" r="4"/><circle cx="19" cy="172" r="6"/>
+    <circle cx="103" cy="281" r="3"/><circle cx="31" cy="299" r="5"/><circle cx="115" cy="416" r="6"/>
+    <circle cx="54" cy="462" r="3"/><circle cx="70" cy="532" r="6"/><circle cx="24" cy="636" r="4"/>
+  </g>
+  <g fill="#a8c8bb">
+    <circle cx="164" cy="142" r="2"/><circle cx="62" cy="265" r="2.5"/><circle cx="89" cy="394" r="2.4"/>
+    <circle cx="36" cy="506" r="2"/><circle cx="169" cy="630" r="2.6"/>
+  </g>
+</svg>

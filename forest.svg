@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 170" preserveAspectRatio="none">
+  <defs>
+    <g id="fir">
+      <path d="M0 0-21 41l9-3-17 33 12-3-20 34q36 11 74 0L17 68l12 3-17-33 9 3Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/>
+      <path fill="#f7fffb" d="M0 0-13 27l10-5 6 6 10 1ZM-12 38l-11 23 12-5 13 3 9-4 12 6-11-23-12 5ZM-17 68l-12 21 14-6 12 5 12-7 20 8-12-21-15 6Z"/>
+      <path d="M0 97v21" stroke="currentColor" stroke-width="6"/>
+    </g>
+    <g id="cabin">
+      <path d="M29-11v-22h10v22" fill="#a44836"/>
+      <path d="M-4 0 17-23h55L95 3v38H-4Z" fill="#955044"/>
+      <path d="M-4 0h55v41H-4Z" fill="#c46145"/>
+      <path d="M-13 3 12-26h59L48 3Z" fill="#385f56"/>
+      <path d="M-14 1 11-28h62L101 4l-6 4-23-25L52 7 39 4 19 9Z" fill="#fcfffa"/>
+      <path d="M61 40V15h15v25Z" fill="#653d33"/>
+      <path d="M5 15h13v14H5zm24 0h13v14H29zM69 0h8v8h-8Z" fill="#ffdf8d"/>
+      <path d="M5 22h13m-7-7v14m18-7h13m-7-7v14" fill="none" stroke="#9d5542" stroke-width="1.5"/>
+      <path d="M33-35q-13-11 4-17t0-19q-19-22 14-29-16 12-1 23t-5 27q-13 6-12 15" fill="white" opacity=".8"/>
+    </g>
+    <g id="woods">
+      <use href="#fir" transform="translate(4 28) scale(.62)"/><use href="#fir" transform="translate(42 2) scale(.86)"/>
+      <use href="#fir" transform="translate(74 41) scale(.52)"/><use href="#fir" transform="translate(113 19) scale(.71)"/>
+      <use href="#fir" transform="translate(146 38) scale(.6)"/>
+    </g>
+  </defs>
+  <path d="M0 58Q160 108 306 132T621 124Q810 90 970 128T1440 56V170H0Z" fill="#c8e2da"/>
+  <g color="#a5cdc3">
+    <use href="#woods" transform="translate(7 23) scale(1.12)"/><use href="#woods" transform="translate(175 76) scale(.71)"/>
+    <use href="#woods" transform="translate(377 100) scale(.55)"/><use href="#woods" transform="translate(826 106) scale(.32)"/>
+    <use href="#woods" transform="translate(1030 90) scale(.67)"/><use href="#woods" transform="translate(1182 62) scale(.94)"/>
+    <use href="#woods" transform="translate(1321 21) scale(1.1)"/>
+  </g>
+  <path d="M0 101Q97 98 268 137T601 140Q724 109 940 142T1440 86V170H0Z" fill="#fafdf7"/>
+  <use href="#fir" x="14" y="16" color="#256055"/>
+  <use href="#fir" transform="translate(69 61) scale(.69)" color="#598f79"/>
+  <use href="#cabin" transform="translate(105 103) scale(.9)"/>
+  <use href="#fir" transform="translate(219 78) scale(.64)" color="#417965"/>
+  <use href="#fir" transform="translate(256 111) scale(.34)" color="#86b8a0"/>
+  <use href="#fir" transform="translate(1148 102) scale(.43)" color="#6b9e89"/>
+  <use href="#fir" transform="translate(1189 84) scale(.64)" color="#548873"/>
+  <use href="#fir" transform="translate(1350 52) scale(.87)" color="#568b77"/>
+  <use href="#fir" transform="translate(1410 2) scale(1.26)" color="#285f50"/>
+  <g transform="translate(1277 115)">
+    <circle r="29" fill="#fffdfa" stroke="#aacac5" stroke-width="2"/>
+    <circle cy="-36" r="22" fill="#fffdfa" stroke="#aacac5" stroke-width="2"/>
+    <path d="M-20-43q0-42 45-29l8 17q-13-12-18 5Z" fill="#c33e39"/>
+    <path d="m-22-44 41-9" stroke="white" stroke-linecap="round" stroke-width="9"/>
+    <circle cx="33" cy="-56" r="6" fill="white"/>
+    <path d="M-19-20q20 5 37-3M9-21l14 23" stroke="#c7403b" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="m-6-32-20 5 20 1" fill="#ed922c"/>
+    <g fill="#255148"><circle cx="-12" cy="-37" r="2.5"/><circle cx="3" cy="-38" r="2.5"/><circle cx="-5" cy="-5" r="2.5"/><circle cx="-5" cy="7" r="2.5"/></g>
+    <path d="m-26-9-18-15m72 17 17-21" stroke="#805b3b" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M0 122Q103 144 149 136T366 157Q457 136 685 149T1034 158Q1233 121 1309 136T1440 119V170H0Z" fill="#deeeea"/>
+  <path d="M0 142Q168 130 383 169Q556 150 758 164T1177 156Q1261 140 1440 160V170H0Z" fill="#f9fdfb"/>
+</svg>

@@ -8,7 +8,7 @@
 }
 * {box-sizing:border-box}
 html {scroll-behavior:smooth; scroll-padding-top:32px}
-body {background:var(--paper); color:var(--ink); font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif; margin:0}
+body {position:relative; isolation:isolate; background:var(--paper); color:var(--ink); font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif; margin:0}
 button, a {display:inline-flex; align-items:center; gap:7px; color:inherit; font:inherit; text-decoration:none; transition:color .18s, background .18s}
 button {border:0; cursor:pointer; background:none; padding:0}
 button:hover,a:hover {color:var(--accent)}
@@ -17,22 +17,22 @@ svg,img {display:block}
 .symbols {position:absolute; height:0; width:0}
 .icon {width:1.12em; height:1.12em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
 .wrap {width:min(960px,86%); margin:auto}
-header {border-bottom:1px solid var(--rule)}
+header {border-bottom:1px solid var(--rule);background:#fffef9b3}
 .bar,nav,footer,.actions {display:flex; align-items:center}
 footer {justify-content:space-between}
 .bar {min-height:78px;gap:32px}
 .brand {font:700 25px/1 var(--serif); letter-spacing:-1px; gap:10px}
 .brand svg {width:33px; height:33px; transform:rotate(-12deg)}
-nav {gap:32px; margin-left:auto; font-size:15px; font-weight:500}
+nav {gap:27px; margin-left:auto; font-size:15px; font-weight:500}
 nav a:hover,.email:hover,footer a:hover {text-decoration:underline; text-underline-offset:5px}
 #language {font-weight:600; font-size:14px; padding-left:26px; border-left:1px solid var(--rule); min-width:79px}
 #language .icon {width:18px;height:18px}
-.intro {display:grid; grid-template-columns:56% 41%; justify-content:space-between; align-items:center; padding:60px 0 62px}
+.intro {display:grid; grid-template-columns:56% 41%; justify-content:space-between; align-items:center; padding:46px 0 38px}
 p,h1,h2,h3 {margin:0}
 .kicker {display:flex; gap:12px; align-items:center; font:600 12px/1.4 Arial,sans-serif; text-transform:uppercase; letter-spacing:.17em; color:var(--accent)}
 .kicker::before {content:""; width:35px; height:2px; background:currentColor}
 h1 {font:700 clamp(78px,8.1vw,108px)/1.08 var(--serif); letter-spacing:-.045em; margin:9px 0 15px -4px}
-h1 span {color:#18816c}
+h1 span {color:#bb3b39}
 .bio {color:var(--muted); max-width:510px; font-size:17px; line-height:1.9; text-wrap:balance}
 .bio:lang(zh) span {display:block}
 .actions {margin-top:27px; gap:26px; font-size:15px; font-weight:500; flex-wrap:wrap}
@@ -44,17 +44,15 @@ h1 span {color:#18816c}
 .portrait {width:100%; max-width:358px; justify-self:center; position:relative; aspect-ratio:6/5}
 .portrait img {width:78%; height:auto; position:absolute; left:11%; top:-2%; mix-blend-mode:multiply; transform:rotate(5deg)}
 .portrait svg {position:absolute; inset:0; width:100%}
-.section {border-top:1px solid var(--rule); display:grid; grid-template-columns:24% minmax(0,1fr); padding:41px 0 46px}
+.section {border-top:1px solid var(--rule); display:grid; grid-template-columns:24% minmax(0,1fr); padding:34px 0 36px}
 h2 {font-size:24px; letter-spacing:.02em; line-height:1.4}
 html:lang(en) h2 {font:700 27px/1.27 var(--serif); letter-spacing:-.03em; padding-right:16px}
 .timeline,.interests {margin:0; padding:0; list-style:none}
 .timeline li {position:relative; display:grid; grid-template-columns:155px 1fr; padding:2px 0 0 30px}
 .timeline li:not(:last-child) {padding-bottom:28px}
 .timeline li::before {content:""; position:absolute; left:0; top:11px; width:9px; height:9px; background:var(--accent); border:2px solid var(--accent); border-radius:50%; z-index:1}
-.timeline li.planned::before {background:var(--paper)}
 .timeline li:not(:last-child)::after {content:""; position:absolute; left:6px; top:18px; height:100%; width:1px; background:#a6c7bb}
 .dates {color:var(--accent); font:600 16px/29px "Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums; white-space:nowrap}
-.dates small {display:block; font-size:13px; font-weight:400; line-height:1.8; color:var(--muted)}
 .timeline h3 {font-size:19px; line-height:1.5; text-wrap:pretty}
 .timeline p {font-size:15px; margin-top:4px; color:var(--muted)}
 .interests {display:flex; flex-wrap:wrap; gap:24px 11%; align-items:center}
@@ -64,11 +62,68 @@ html:lang(en) h2 {font:700 27px/1.27 var(--serif); letter-spacing:-.03em; paddin
 .paper h3 {font:700 21px/1.5 var(--serif); letter-spacing:-.01em; text-wrap:pretty; overflow-wrap:anywhere}
 .venue {display:flex; align-items:center; gap:10px; color:var(--accent); margin-top:13px}
 .venue::before {content:""; background:var(--accent); width:24px; height:2px}
-.venue cite {font:600 14px/1.6 "Segoe UI",Arial,sans-serif; letter-spacing:.07em}
-footer {border-top:1px solid var(--rule); font-size:13px; color:#546866; padding:23px 0 32px}
+.venue cite {font:italic 600 17px/1.6 var(--serif)}
+.venue::before {flex:none}
+.project-meta {display:flex;flex-wrap:wrap;align-items:center;gap:5px 16px;color:var(--accent);font-weight:600;font-size:14px}
+.project-meta .dates {font-size:14px}
+.project-meta span+span {border-left:1px solid #b7ccbf;padding-left:16px;line-height:1.4}
+.project h3 {font-size:20px;line-height:1.55;margin:8px 0 6px;text-wrap:balance}
+.project p {color:var(--muted);text-wrap:pretty}
+footer {border-top:1px solid var(--rule); font-size:13px; color:#405b53; padding:23px 0 154px}
+
+/* 活动留影 */
+.gallery {padding-bottom:34px}
+.gallery-bar,.viewer-bar,.viewer-nav {display:flex; align-items:center; gap:9px}
+.gallery-bar {margin-bottom:14px}
+.gallery-bar h2,html:lang(en) .gallery-bar h2 {font-size:19px;margin:0; padding:0}
+.divider {height:1px; background:var(--rule); flex:1; margin:0 9px}
+.gallery button {width:36px;height:36px;justify-content:center;border:1px solid #b6cec2;border-radius:50%;color:#1b5145;background:#fffef9}
+.gallery button:hover {color:white;background:var(--accent);border-color:var(--accent)}
+.gallery .icon {width:18px;height:18px}
+.photo-window {overflow:hidden; margin:-5px 0 -12px; padding:5px 0 12px}
+.photo-track,.photo-set {display:flex;width:max-content}
+.photo-set {gap:16px;padding-right:16px}
+.photo-set a {display:block; width:clamp(268px,31vw,365px);border-radius:12px; background:#fff; padding:5px; box-shadow:0 3px 9px #173b3318,0 0 0 1px #2b504714; cursor:zoom-in; transition:box-shadow .2s}
+.photo-set a:hover {box-shadow:0 4px 12px #173b3330,0 0 0 1px #51857673}
+.photo-set img {width:100%;height:auto;aspect-ratio:2776/1279;object-fit:contain;border-radius:8px}
+#viewer {color:#fff;background:none;border:none;padding:0;overflow:visible;width:fit-content;max-width:95vw;max-height:96dvh}
+#viewer::backdrop {background:rgb(7 22 23 / .92)}
+body:has(#viewer[open]) {overflow:hidden}
+#full-photo {width:auto;height:auto;max-width:94vw;max-height:calc(95dvh - 124px);border-radius:9px;object-fit:contain;margin:auto}
+.viewer-bar {justify-content:space-between; padding-bottom:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.viewer-nav {justify-content:center;gap:18px;padding-top:14px}
+#viewer button {width:42px;height:42px;background:#fafcf416; border-color:#ffffff9c; color:white}
+#viewer button:hover {background:#fff; color:var(--ink)}
+#viewer .icon {width:22px;height:22px}
+#prev .icon {transform:rotate(180deg)}
+
+/* 圣诞背景与边角装饰。隐藏 .winter 即可切回素色背景。 */
+.winter {position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 58% 460px at 14% 2%,#dbece4ad,transparent),
+             radial-gradient(ellipse 50% 510px at 91% 8%,#fae3be7a,transparent),
+             linear-gradient(to right,#e6f2ee94,transparent 25%,transparent 75%,#e5f2edaa),
+             linear-gradient(#fffdf6 0%,#fffdf7 39%,#fafbf5 78%,#e4f2f0 100%)}
+.winter .left {left:0}
+.winter .right {right:0}
+.bough,.flakes,.forest {position:absolute}
+.bough {width:clamp(90px,calc(50vw - 458px),285px);top:79px;aspect-ratio:240/278;background:url(pine.svg) no-repeat top left / contain;z-index:1}
+.bough.right {transform:scaleX(-1); width:clamp(90px,calc(50vw - 445px),302px)}
+.flakes {width:clamp(7vw,calc(50vw - 485px),400px);top:75px;bottom:66px;background:url(flakes.svg) center top / min(100%,220px) auto repeat-y;opacity:.76}
+.flakes.right {transform:scale(-1,-1)}
+.forest {bottom:0;left:50%;transform:translateX(-50%);width:100%;min-width:900px;height:170px;background:url(forest.svg) no-repeat center bottom / 100% 100%}
+@media(max-width:1100px) {
+  .bough,.bough.right {width:10.5vw}
+  .bough.left {left:-2vw}
+  .bough.right {right:-2vw}
+  .flakes {width:6vw;background-size:100px auto}
+}
+@media(max-width:940px) {
+  nav {gap:18px; font-size:14px}
+  .bar {gap:18px}
+}
 @media (max-width:850px) {
   .wrap {width:89%}
-  .intro {padding:40px 0}
+  .intro {padding:40px 0 26px}
   .bio {font-size:16px}
   nav {gap:18px;font-size:14px}
   .bar {gap:18px}
@@ -82,6 +137,13 @@ footer {border-top:1px solid var(--rule); font-size:13px; color:#546866; padding
   .interests svg {width:35px; height:35px}
   .paper h3 {font-size:19px}
   .actions {gap:16px; font-size:14px}
+  .project h3 {font-size:18px}
+  .project-meta span+span {padding:0;border:0}
+  .project-meta {flex-direction:column;align-items:flex-start;gap:1px}
+  .bough.left {left:-4.5vw}
+  .bough.right {right:-4.5vw}
+  nav a:first-child {display:none}
+  .flakes {width:5vw}
 }
 @media (max-width:680px) {
   .wrap {width:88%; max-width:480px}
@@ -91,7 +153,7 @@ footer {border-top:1px solid var(--rule); font-size:13px; color:#546866; padding
   nav {grid-row:2; grid-column:1/-1; justify-content:space-between; margin:0; gap:0; font-size:14px}
   nav a {min-height:42px}
   #language {padding:0; gap:5px; font-size:13px; min-width:0; border:0; min-height:34px}
-  .intro {grid-template-columns:1fr; gap:19px; text-align:center; padding:24px 0 38px}
+  .intro {grid-template-columns:1fr; gap:12px; text-align:center; padding:18px 0 28px}
   .portrait {grid-row:1; width:min(57vw,225px)}
   .kicker,.actions {justify-content:center}
   .kicker {font-size:10px}
@@ -110,13 +172,25 @@ footer {border-top:1px solid var(--rule); font-size:13px; color:#546866; padding
   .timeline li:not(:last-child)::after {top:12px}
   .timeline p {margin-top:2px; font-size:14px}
   .dates {font-size:14px; line-height:24px; margin-bottom:3px}
-  .dates small {display:inline; margin-left:10px}
   .interests {gap:18px 10%}
   .interests li {font-size:16px}
   html:lang(en) .interests {display:grid; gap:16px}
   .paper h3 {font-size:18px}
   .venue {margin-top:10px}
-  footer {padding:18px 0 26px}
+  footer {padding:18px 0 94px}
+  .project p {font-size:15px}
+  .project h3 {margin:10px 0 6px}
+  .venue cite {font-size:16px}
+  .gallery {padding-bottom:25px}
+  .gallery-bar {margin-bottom:10px}
+  .gallery-bar h2,html:lang(en) .gallery-bar h2 {font-size:17px}
+  .photo-set {gap:12px;padding-right:12px}
+  .photo-set a {width:min(78vw,345px)}
+  .bough,.bough.right {top:100px;width:clamp(76px,23vw,140px)}
+  .bough.left {left:0}
+  .bough.right {right:0}
+  .flakes {top:104px; width:6vw}
+  .forest {min-width:0;height:clamp(58px,15vw,90px)}
 }
 @media (max-width:380px) {
   nav {font-size:13px}
