@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>List928 · 个人学术主页</title>
+  <meta name="description" content="List928 的个人学术主页，分享 Python 车辆仿真项目、实验思路和源代码。">
+  <link rel="icon" href="avatar.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.16c-3.24.7-3.92-1.38-3.92-1.38-.53-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.76.41-1.27.74-1.56-2.59-.29-5.31-1.29-5.31-5.74 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.09 0 0 .97-.31 3.19 1.19A11.2 11.2 0 0 1 12 6.24c.99 0 1.98.13 2.91.39 2.21-1.5 3.18-1.19 3.18-1.19.64 1.61.24 2.8.12 3.09.75.82 1.2 1.86 1.2 3.13 0 4.46-2.73 5.44-5.32 5.73.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="flower" viewBox="-21 -21 42 42">
+      <g stroke="#182e2c" stroke-width="1.8">
+        <ellipse cy="-10" rx="7.9" ry="9.8" fill="#ee5651"/>
+        <ellipse cy="-10" rx="7.9" ry="9.8" fill="#b1ef52" transform="rotate(60)"/>
+        <ellipse cy="-10" rx="7.9" ry="9.8" fill="#8bd4f3" transform="rotate(120)"/>
+        <ellipse cy="-10" rx="7.9" ry="9.8" fill="#ff8170" transform="rotate(180)"/>
+        <ellipse cy="-10" rx="7.9" ry="9.8" fill="#ffd24c" transform="rotate(240)"/>
+        <ellipse cy="-10" rx="7.9" ry="9.8" fill="#ff83ad" transform="rotate(300)"/>
+        <circle r="9" fill="#fffdf8"/>
+      </g>
+    </symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#flower"/></svg>List928</a>
+      <nav aria-label="Menu">
+        <a href="#about" data-en="About">关于我</a>
+        <a href="#projects" data-en="Projects">项目</a>
+        <a class="profile" href="https://github.com/List928">GitHub <svg class="icon"><use href="#external"/></svg></a>
+        <button id="language" type="button" aria-label="Switch to English">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 12h18"/></svg>
+          <span data-en="中文">EN</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" id="about" aria-labelledby="name">
+      <div class="copy">
+        <p class="kicker">Academic Homepage</p>
+        <h1 id="name">List928<span>.</span></h1>
+        <p class="bio" data-en="Welcome to my academic homepage. Here I share my experiments and code, including a Python model of how a car responds to its surroundings.">你好，欢迎来到我的个人学术主页。我在这里分享实验和代码，探索如何用 Python 模拟车辆在不同路况下的反应。</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/List928"><svg class="icon"><use href="#github"/></svg>GitHub</a>
+          <a class="more" href="#projects"><span data-en="View projects">查看项目</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="avatar.jpg" alt="List928" width="940" height="940">
+        <svg viewBox="0 0 360 300" aria-hidden="true">
+          <g fill="none" stroke="#244b46" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+            <path d="M46 47q0 16 14 16-14 0-14 16 0-16-14-16 14 0 14-16Z" fill="#ffcd35"/>
+            <path d="M313 218q0 14 12 14-12 0-12 14 0-14-12-14 12 0 12-14Z" fill="#8ed7ff"/>
+            <path d="m293 48 9-16m1 27 16-9m-9 21 15-1M40 216l-14 8m23 3-7 13"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="heading">
+        <h2 id="projects-title" data-en="Selected projects">项目展示</h2>
+        <a href="https://github.com/List928?tab=repositories"><span data-en="All repositories">全部仓库</span><svg class="icon"><use href="#external"/></svg></a>
+      </div>
+      <article>
+        <img class="diagram" src="route.svg" width="360" height="200" alt="">
+        <div class="details">
+          <div class="meta"><i></i> Python <span> / </span> <time datetime="2025-03">2025.03</time></div>
+          <h3>auto <span aria-hidden="true">·</span> <span data-en="Autonomous driving simulation">自动驾驶模拟</span></h3>
+          <p data-en="In one simulation, a car changes speed in response to traffic lights. In the other, it follows a series of waypoints and brakes when it detects an obstacle.">第一个实验模拟车辆根据红绿灯加减速。第二个实验让车辆依次驶向预设的路径点，遇到障碍物时紧急制动。</p>
+          <a class="source" href="https://github.com/List928/auto"><span data-en="View source">查看源码</span><svg class="icon"><use href="#external"/></svg></a>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 List928</span><a href="#top"><span data-en="Back to top">回到顶部</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></footer>
+  <script>
+    const toggle = document.getElementById('language');
+    const labels = document.querySelectorAll('[data-en]');
+    labels.forEach(el => el.dataset.zh = el.textContent);
+    function setLanguage(english) {
+      document.documentElement.lang = english ? 'en' : 'zh-CN';
+      document.title = english ? 'List928 · Academic Homepage' : 'List928 · 个人学术主页';
+      toggle.setAttribute('aria-label', english ? '切换为中文' : 'Switch to English');
+      labels.forEach(el => el.textContent = english ? el.dataset.en : el.dataset.zh);
+    }
+    try { setLanguage(localStorage.getItem('language') === 'en'); } catch {}
+    toggle.addEventListener('click', () => {
+      const english = document.documentElement.lang !== 'en';
+      setLanguage(english);
+      try { localStorage.setItem('language', english ? 'en' : 'zh'); } catch {}
+    });
+  </script>
+</body>
+</html>
