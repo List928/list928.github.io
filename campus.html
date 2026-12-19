@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Campus 智能配送车 · List928</title>
+  <meta name="description" content="山东建筑大学国家级大创项目。Campus 智能配送车基于 ROS 2，融合视觉和激光雷达，通过预瞄悬架和自主导航实现校园末端配送。">
+  <link rel="icon" href="avatar.jpg">
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="campus.css">
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  </svg>
+  <header>
+    <div class="project-wrap head">
+      <a href="index.html#projects" class="return"><svg class="icon" aria-hidden="true"><use href="#back"/></svg>List928</a>
+      <nav aria-label="项目导航">
+        <a href="#system" data-en="Technology">技术路线</a>
+        <a href="#prototype" data-en="Prototype">样车与结构</a>
+        <a href="#certificate" data-en="Certificate">结题证书</a>
+      </nav>
+      <button id="language" type="button" aria-label="Switch to English">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 12h18"/></svg>
+        <span data-en="中文">EN</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="project-wrap hero">
+      <div class="summary">
+        <p class="eyebrow" data-en="National Undergraduate Innovation Project">国家级大学生创新创业训练计划项目</p>
+        <h1>Campus<span class="dot">.</span><span class="subtitle" data-en="Smart Delivery Vehicle">智能配送车</span></h1>
+        <p class="lead" data-en="The last 100 metres from a campus pickup point to a dorm can include speed bumps and crowds between classes. We built a ROS 2 vehicle that anticipates uneven ground and yields to pedestrians to keep meals and parcels steady.">从驿站到宿舍，校园配送的最后 100 米既有减速带，也有下课后的人流。我们基于 ROS 2 研制了这辆配送车，让它提前感知路面起伏、主动避让行人，减少餐食和包裹在途中受到的冲击。</p>
+        <div class="hero-meta"><span data-en="Project Lead">项目主持人</span><span data-en="Jun 2024 – Jun 2026">2024.06 – 2026.06</span></div>
+      </div>
+      <figure>
+        <a class="media cover" href="campus-cover.png" target="_blank" rel="noopener">
+          <img src="campus-cover.png" width="1086" height="1448" fetchpriority="high" alt="林荫道上的 Campus 配送车设计效果图" data-alt="Design rendering of Campus on a tree-lined path">
+        </a>
+        <figcaption><span data-en="Campus delivery vehicle · Design rendering">校园配送场景 · 设计效果图</span><a class="small-link" href="campus-cover.png" target="_blank" rel="noopener"><span data-en="Full poster">查看海报</span><svg class="icon"><use href="#out"/></svg></a></figcaption>
+      </figure>
+    </div>
+
+    <section id="system">
+      <div class="project-wrap system-grid">
+        <div>
+          <h2 data-en="Technology">技术路线</h2>
+          <div class="steps">
+            <button type="button" aria-pressed="true" aria-controls="road" class="step">
+              <span class="number">01</span>
+              <span><strong data-en="Reconstruct the road ahead">多模态感知与路面重建</strong>
+                <span data-en="We combine camera images with LiDAR point clouds to reconstruct the height of the road ahead. This lets the vehicle identify slopes and changes in level before the wheels reach them.">摄像头记录道路外观，激光雷达测量空间位置。系统融合两类数据，重建前方路面的高程，提前识别坡道、台阶等高度变化。</span>
+              </span>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="suspension" class="step">
+              <span class="number">02</span>
+              <span><strong data-en="Adjust suspension before impact">预瞄悬架与四轮阻尼控制</strong>
+                <span data-en="The controller uses the road profile to predict how each wheel will respond. Model predictive control adjusts damping at each wheel to reduce the shock transmitted to the payload.">车辆驶上减速带前，控制器根据路面高程预测各车轮受到的扰动。模型预测控制（MPC）分别调节四轮阻尼，减小传到货箱的振动和冲击。</span>
+              </span>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="navigation" class="step">
+              <span class="number">03</span>
+              <span><strong data-en="Navigate around pedestrians">分层导航与动态避障</strong>
+                <span data-en="A global planner sets the route across campus. A local planner predicts pedestrian paths and adjusts the vehicle’s motion in crowds. The vehicle and cloud coordinate decisions as conditions change.">全局规划确定校园内的配送路线，局部规划根据行人轨迹预测调整行驶路径，在密集人流中动态避障。车端与云端协同决策，适应路况变化。</span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="results" aria-live="polite">
+          <figure id="road">
+            <a class="media" href="campus-road.png" target="_blank" rel="noopener"><img loading="lazy" src="campus-road.png" width="1026" height="745" alt="坡道和台阶的实景与激光雷达点云对照" data-alt="Camera views and LiDAR point clouds of a slope and a step"></a>
+            <figcaption><span data-en="Slope and step · Camera and point cloud">坡道与台阶 · 实景和点云对照</span><a class="small-link" href="campus-road.png" target="_blank" rel="noopener"><span data-en="Full size">原图</span><svg class="icon"><use href="#out"/></svg></a></figcaption>
+          </figure>
+          <figure id="suspension">
+            <a class="media" href="campus-surface.png" target="_blank" rel="noopener"><img loading="lazy" src="campus-surface.png" width="806" height="773" alt="水泥、铺砖和沥青路面的实景与预瞄图" data-alt="Road previews for concrete, paving bricks and asphalt"></a>
+            <figcaption><span data-en="Road preview · Concrete, brick and asphalt">路面预瞄 · 水泥、铺砖与沥青路面</span><a class="small-link" href="campus-surface.png" target="_blank" rel="noopener"><span data-en="Full size">原图</span><svg class="icon"><use href="#out"/></svg></a></figcaption>
+          </figure>
+          <figure id="navigation">
+            <a class="media" href="campus-map.png" target="_blank" rel="noopener"><img loading="lazy" src="campus-map.png" width="708" height="361" alt="校园道路和建筑的点云地图" data-alt="Point cloud map of campus roads and buildings"></a>
+            <figcaption><span data-en="Campus roads · Point cloud map">校园道路 · 点云地图</span><a class="small-link" href="campus-map.png" target="_blank" rel="noopener"><span data-en="Full size">原图</span><svg class="icon"><use href="#out"/></svg></a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="project-wrap hardware" id="prototype">
+      <h2 data-en="Prototype and design">样车与结构</h2>
+      <p data-en="The positioning antennas and LiDAR sit above the frame. The computing platform sits below it, with independent suspension at each wheel.">车身上方布置定位天线和激光雷达，车架下方集成计算平台，底盘采用四轮独立悬架。</p>
+      <div class="pair">
+        <figure>
+          <a class="media" href="campus-prototype.png" target="_blank" rel="noopener"><img loading="lazy" src="campus-prototype.png" width="925" height="709" alt="实验室内从四个角度拍摄的样车" data-alt="Four photographs of the prototype in the lab"></a>
+          <figcaption><span data-en="Lab prototype · Four views">实验室样车 · 多角度实拍</span><a class="small-link" href="campus-prototype.png" target="_blank" rel="noopener"><span data-en="Full size">原图</span><svg class="icon"><use href="#out"/></svg></a></figcaption>
+        </figure>
+        <figure>
+          <a class="media exploded" href="campus-design.png" target="_blank" rel="noopener"><img loading="lazy" src="campus-design.png" width="1055" height="1491" alt="车架、计算平台、悬架和驱动轮分解示意" data-alt="Exploded view of frame, computing platform, suspension and wheels"></a>
+          <figcaption><span data-en="Exploded view · Component layout">结构分解 · 部件布局</span><a class="small-link" href="campus-design.png" target="_blank" rel="noopener"><span data-en="Full poster">完整展板</span><svg class="icon"><use href="#out"/></svg></a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="project-wrap completion" id="certificate">
+      <div>
+        <h2 data-en="Project completion">项目结题</h2>
+        <h3 data-en="Campus Smart Delivery Vehicle Based on ROS and Machine Vision">基于ROS系统与机器视觉的Campus智能配送车</h3>
+        <p data-en="The project passed its final review and was selected for the 19th National Conference on Undergraduate Innovation, one of 15 projects from Shandong Province.">项目已通过结题验收，并入选第十九届全国大学生创新年会，是山东省入选的 15 个项目之一。</p>
+        <dl>
+          <dt data-en="Institution">项目单位</dt><dd data-en="Shandong Jianzhu University">山东建筑大学</dd>
+          <dt data-en="Project ID">项目编号</dt><dd>202410430008</dd>
+          <dt data-en="Issued">发证时间</dt><dd data-en="July 2026">2026 年 7 月</dd>
+        </dl>
+        <a class="primary" href="campus-certificate.png" target="_blank" rel="noopener"><span data-en="View full certificate">查看结题证书原图</span><svg class="icon"><use href="#out"/></svg></a>
+      </div>
+      <a class="media certificate" href="campus-certificate.png" target="_blank" rel="noopener"><img src="campus-certificate.png" width="1069" height="743" loading="lazy" alt="国家级大学生创新创业训练计划项目结题证书" data-alt="National Undergraduate Innovation and Entrepreneurship Training Program completion certificate"></a>
+    </section>
+  </main>
+  <footer class="project-wrap"><a href="index.html#projects"><svg class="icon"><use href="#back"/></svg><span data-en="Back to homepage">返回个人主页</span></a><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
+  <script>
+    const language = document.querySelector('#language');
+    const texts = document.querySelectorAll('[data-en]');
+    const pictures = document.querySelectorAll('[data-alt]');
+    texts.forEach(el => el.dataset.zh = el.textContent);
+    pictures.forEach(img => img.dataset.zh = img.alt);
+    function translate(en) {
+      document.documentElement.lang = en ? 'en' : 'zh-CN';
+      document.title = en ? 'Campus Smart Delivery Vehicle · List928' : 'Campus 智能配送车 · List928';
+      document.querySelector('nav').setAttribute('aria-label', en ? 'Project navigation' : '项目导航');
+      language.setAttribute('aria-label', en ? '切换为中文' : 'Switch to English');
+      texts.forEach(el => el.textContent = en ? el.dataset.en : el.dataset.zh);
+      pictures.forEach(img => img.alt = en ? img.dataset.alt : img.dataset.zh);
+    }
+    try { translate(localStorage.getItem('language') === 'en'); } catch {}
+    language.addEventListener('click', () => {
+      const en = document.documentElement.lang !== 'en';
+      translate(en);
+      try { localStorage.setItem('language', en ? 'en' : 'zh'); } catch {}
+    });
+    const steps = [...document.querySelectorAll('.step')];
+    function selectStep(active) {
+      steps.forEach(step => {
+        step.setAttribute('aria-pressed', String(step === active));
+        document.getElementById(step.getAttribute('aria-controls')).hidden = step !== active;
+      });
+    }
+    steps.forEach(step => step.addEventListener('click', () => selectStep(step)));
+    selectStep(steps[0]);
+  </script>
+</body>
+</html>
