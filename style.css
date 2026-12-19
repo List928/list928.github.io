@@ -92,9 +92,9 @@ footer {border-top:1px solid var(--rule); font-size:13px; color:#405b53; padding
 .photo-window {overflow:hidden; margin:-5px 0 -12px; padding:5px 0 12px}
 .photo-track,.photo-set {display:flex;width:max-content}
 .photo-set {gap:16px;padding-right:16px}
-.photo-set a {display:block; width:clamp(268px,31vw,365px);border-radius:12px; background:#fff; padding:5px; box-shadow:0 3px 9px #173b3318,0 0 0 1px #2b504714; cursor:zoom-in; transition:box-shadow .2s}
+.photo-set a {display:block; flex:none; border-radius:12px; background:#fff; padding:5px; box-shadow:0 3px 9px #173b3318,0 0 0 1px #2b504714; cursor:zoom-in; transition:box-shadow .2s}
 .photo-set a:hover {box-shadow:0 4px 12px #173b3330,0 0 0 1px #51857673}
-.photo-set img {width:100%;height:auto;aspect-ratio:2776/1279;object-fit:contain;border-radius:8px}
+.photo-set img {width:auto;height:clamp(119px,calc(14.28vw - 4.6px),164px);aspect-ratio:2776/1279;object-fit:contain;border-radius:8px}
 #viewer {color:#fff;background:none;border:none;padding:0;overflow:visible;width:fit-content;max-width:95vw;max-height:96dvh}
 #viewer::backdrop {background:rgb(7 22 23 / .92)}
 body:has(#viewer[open]) {overflow:hidden}
@@ -194,7 +194,7 @@ body:has(#viewer[open]) {overflow:hidden}
   .gallery-bar {margin-bottom:10px}
   .gallery-bar h2,html:lang(en) .gallery-bar h2 {font-size:17px}
   .photo-set {gap:12px;padding-right:12px}
-  .photo-set a {width:min(78vw,345px)}
+  .photo-set img {height:min(36vw,154px)}
   .bough,.bough.right {top:100px;width:clamp(76px,23vw,140px)}
   .bough.left {left:0}
   .bough.right {right:0}

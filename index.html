@@ -6,7 +6,7 @@
   <title>刘博涵 · 个人学术主页</title>
   <meta name="description" content="刘博涵（List928），山东建筑大学车辆工程专业本科生，研究兴趣为具身智能与计算机视觉。个人主页汇集项目经历、发表论文和竞赛获奖证书。">
   <link rel="icon" href="avatar.jpg">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -78,7 +78,7 @@
       </div>
     </section>
 
-    <section class="gallery" aria-labelledby="gallery-title">
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
       <div class="gallery-bar">
         <h2 id="gallery-title" data-en="Photo gallery">活动留影</h2>
         <span class="divider"></span>
@@ -89,6 +89,11 @@
       <div class="photo-window">
         <div class="photo-track">
           <div class="photo-set">
+            <a href="moment-6.jpg"><img src="moment-6.jpg" style="aspect-ratio:2275/1279" alt="2024 世界机器人大赛锦标赛现场集体合影" data-alt="Group photo at the 2024 World Robot Contest Championships"></a>
+            <a href="moment-7.jpg"><img src="moment-7.jpg" alt="第四届自主机器人技术研讨会签名墙前留影" data-alt="At the signature wall of the 4th Autonomous Robotic Technology Seminar"></a>
+            <a href="moment-8.jpg"><img src="moment-8.jpg" alt="2026 年第十二届全国大学生能源经济学术创意大赛山东赛区决赛现场留影" data-alt="At the 2026 Shandong finals of the 12th China National College Student Competition on Energy Economics"></a>
+            <a href="moment-9.jpg"><img src="moment-9.jpg" style="aspect-ratio:1920/1280" alt="会议室内向评委汇报项目" data-alt="Presenting a project to a panel in a conference room"></a>
+            <a href="moment-10.jpg"><img src="moment-10.jpg" style="aspect-ratio:1702/1276" alt="2024 年首届全国建筑机器人技能大赛现场合影" data-alt="At the first National Construction Robot Skills Competition in 2024"></a>
             <a href="moment-1.jpg"><img src="moment-1.jpg" alt="会场内的双人合影" data-alt="Two people posing in a conference room"></a>
             <a href="moment-2.jpg"><img src="moment-2.jpg" alt="会场灯光下的合影" data-alt="A selfie under the conference hall lights"></a>
             <a href="moment-3.jpg"><img src="moment-3.jpg" alt="室内合影" data-alt="A selfie indoors"></a>
@@ -358,7 +363,7 @@
     });
     const motion = track.animate(
       [{ transform:'translateX(0)' }, { transform:'translateX(-50%)' }],
-      {duration:50000, iterations:Infinity, easing:'linear'}
+      {duration:photos.length * 9500, iterations:Infinity, easing:'linear'}
     );
     function syncMotion() {
       if (paused || hovering || viewer.open || document.hidden) motion.pause();
@@ -391,8 +396,12 @@
     track.addEventListener('pointerleave', () => { hovering = false; syncMotion(); });
     document.addEventListener('visibilitychange', syncMotion);
     document.querySelector('#enlarge').addEventListener('click', () => {
-      const fraction = (motion.currentTime || 0) / motion.effect.getTiming().duration;
-      openPhoto(Math.round((fraction % 1) * photos.length));
+      // 各张照片宽度不同，打开距滚动窗口左边缘最近的一张。
+      const left = track.parentElement.getBoundingClientRect().left;
+      const distance = img => Math.abs(img.getBoundingClientRect().left - left);
+      const frames = [...track.querySelectorAll('img')];
+      const closest = frames.reduce((a, b) => distance(a) <= distance(b) ? a : b);
+      openPhoto(frames.indexOf(closest) % photos.length);
     });
     document.querySelector('#close').addEventListener('click', () => viewer.close());
     document.querySelector('#prev').addEventListener('click', () => showPhoto(current-1));
